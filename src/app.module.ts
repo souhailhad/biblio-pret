@@ -3,6 +3,9 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { Book } from './books/book.entity';
+import { Member } from './members/member.entity';
+import { Loan } from './loans/loan.entity';
 
 @Module({
   imports: [
@@ -19,6 +22,10 @@ import { AppService } from './app.service';
         username: config.getOrThrow<string>('DB_USERNAME'),
         password: config.getOrThrow<string>('DB_PASSWORD'),
         database: config.getOrThrow<string>('DB_DATABASE'),
+        entities: [Book, Member, Loan],
+        // Cree/met a jour les tables automatiquement a partir des entites
+        // (pratique pour un mini-projet ; a eviter en production)
+        synchronize: true,
       }),
     }),
   ],
