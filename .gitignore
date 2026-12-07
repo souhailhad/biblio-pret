@@ -1,0 +1,20 @@
+# Dependances et build
+node_modules/
+dist/
+coverage/
+
+# Secrets : ne JAMAIS publier (identifiants MySQL)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Systeme / editeur
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.tsbuildinfo
