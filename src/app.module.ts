@@ -7,6 +7,7 @@ import { Book } from './books/book.entity';
 import { Member } from './members/member.entity';
 import { Loan } from './loans/loan.entity';
 import { BooksModule } from './books/books.module';
+import { MembersModule } from './members/members.module';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { BooksModule } from './books/books.module';
     }),
 
     BooksModule,
+    MembersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
